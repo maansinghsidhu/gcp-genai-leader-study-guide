@@ -236,10 +236,16 @@
         <div class="stat-box"><div class="stat-val">100%</div><div class="stat-lbl">Free &amp; No Signup</div></div>
       </div>
       <div class="domain-pills">
-        <span class="pill">1. Fundamentals of Gen AI (30%)</span>
-        <span class="pill">2. Google Cloud Offerings (35%)</span>
-        <span class="pill">3. Output Improvement (20%)</span>
-        <span class="pill">4. Business Strategy &amp; Responsible AI (15%)</span>
+        <span class="pill">1. Fundamentals of Gen AI (30% • 5 Qs)</span>
+        <span class="pill">2. Google Cloud Offerings (35% • 5 Qs)</span>
+        <span class="pill">3. Output Improvement (20% • 3 Qs)</span>
+        <span class="pill">4. Business Strategy &amp; Responsible AI (15% • 2 Qs)</span>
+      </div>
+      <div style="margin-bottom:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:0.9rem;color:#cbd5e1;background:var(--bg-card);border:1px solid var(--border);padding:8px 14px;border-radius:10px;">
+          <input id="opt-timer" type="checkbox" checked style="accent-color:var(--accent);width:16px;height:16px;" />
+          <span>Show live pacing timer (recommended for 90-min exam prep)</span>
+        </label>
       </div>
       <div class="btn-row">
         <button id="btn-start" class="btn">Start 15-Question Diagnostic &rarr;</button>
@@ -315,7 +321,7 @@
     ];
 
     const QUESTIONS = [
-      // DOMAIN 1: Fundamentals of Gen AI (4 questions)
+      // DOMAIN 1: Fundamentals of Gen AI (5 questions — 30% weight)
       {
         id: 1,
         domain: DOMAINS[0],
@@ -323,12 +329,12 @@
         framework: "AI/ML Hierarchy",
         question: "A regional airline's VP of Operations wants two capabilities: (1) forecasting exact passenger no-show counts per flight from historical booking tables, and (2) drafting personalized rebooking apologies for disrupted travelers. How should the AI leader categorize these two workloads?",
         options: [
-          { key: "A", text: "Forecasting passenger counts is a discriminative/predictive ML task; drafting rebooking apologies is a Generative AI task.", exp: "Correct. Predictive/discriminative ML forecasts numerical or categorical outcomes from structured history, whereas Generative AI creates new natural-language content." },
-          { key: "B", text: "Both tasks require training a text-to-image diffusion model from scratch.", exp: "Incorrect. Diffusion models synthesize visual media and are unsuited to tabular forecasting or text drafting." },
+          { key: "A", text: "Both tasks require training a text-to-image diffusion model from scratch.", exp: "Incorrect. Diffusion models synthesize visual media and are unsuited to tabular forecasting or text drafting." },
+          { key: "B", text: "Forecasting passenger counts is a discriminative/predictive ML task; drafting rebooking apologies is a Generative AI task.", exp: "Correct. Predictive/discriminative ML forecasts numerical or categorical outcomes from structured history, whereas Generative AI creates new natural-language content." },
           { key: "C", text: "Forecasting passenger counts is Generative AI; drafting apologies is unsupervised anomaly clustering.", exp: "Incorrect. This reverses the two paradigms." },
           { key: "D", text: "Neither task uses machine learning because airline bookings are deterministic.", exp: "Incorrect. No-show forecasting is a classic supervised ML problem." }
         ],
-        correct: ["A"],
+        correct: ["B"],
         overall: "Matching the right AI paradigm to the business problem—discriminative/predictive ML for structured forecasting vs. Generative AI for content creation—is foundational on the exam."
       },
       {
@@ -353,12 +359,12 @@
         framework: "Sampling Parameters",
         question: "A marketing team uses a Gemini model to brainstorm fresh tagline variations for a seasonal beverage launch, while the legal team uses the same model to extract renewal dates from vendor contracts. How should temperature settings differ between the two use cases?",
         options: [
-          { key: "A", text: "Use a higher temperature for tagline brainstorming and a near-zero temperature for contract date extraction.", exp: "Correct. Higher temperature encourages diverse, creative phrasing, whereas near-zero temperature produces consistent, deterministic factual extraction." },
-          { key: "B", text: "Use temperature 0.0 for brainstorming and temperature 2.0 for legal contract extraction.", exp: "Incorrect. High temperature on legal extraction introduces unwanted randomness and hallucinations." },
-          { key: "C", text: "Temperature only affects image diffusion models and has no effect on text LLMs.", exp: "Incorrect. Temperature directly controls token probability distribution during LLM text generation." },
+          { key: "A", text: "Use temperature 0.0 for brainstorming and temperature 2.0 for legal contract extraction.", exp: "Incorrect. High temperature on legal extraction introduces unwanted randomness and hallucinations." },
+          { key: "B", text: "Temperature only affects image diffusion models and has no effect on text LLMs.", exp: "Incorrect. Temperature directly controls token probability distribution during LLM text generation." },
+          { key: "C", text: "Use a higher temperature for tagline brainstorming and a near-zero temperature for contract date extraction.", exp: "Correct. Higher temperature encourages diverse, creative phrasing, whereas near-zero temperature produces consistent, deterministic factual extraction." },
           { key: "D", text: "Set both to the maximum possible temperature so the model accesses live web data.", exp: "Incorrect. Temperature does not grant internet access." }
         ],
-        correct: ["A"],
+        correct: ["C"],
         overall: "Low temperature (0.0–0.2) = factual, repeatable extraction; higher temperature (0.7–1.0) = creative ideation and varied copywriting."
       },
       {
@@ -368,33 +374,48 @@
         framework: "Gen AI Limitations",
         question: "A consulting firm asks a standalone LLM (with no web search or external tools connected) to summarize a tax statute passed yesterday. The model confidently outputs a three-paragraph summary citing nonexistent section numbers. Which two fundamental LLM limitations explain this behavior?",
         options: [
-          { key: "A", text: "Training data freshness cutoff and hallucination", exp: "Correct. Base LLMs cannot know events after their pre-training cutoff and may probabilistically fabricate plausible-sounding citations (hallucination) when ungrounded." },
-          { key: "B", text: "GPU overheating and network packet loss", exp: "Incorrect. Hardware or network faults do not cause fabricated statutory citations." },
-          { key: "C", text: "Context window overflow and low top-k", exp: "Incorrect. The prompt is short; the issue is missing up-to-date knowledge and ungrounded generation." },
-          { key: "D", text: "Supervised label imbalance and SQL injection", exp: "Incorrect. Neither concept explains post-cutoff fabrication in a standalone LLM." }
+          { key: "A", text: "GPU overheating and network packet loss", exp: "Incorrect. Hardware or network faults do not cause fabricated statutory citations." },
+          { key: "B", text: "Context window overflow and low top-k", exp: "Incorrect. The prompt is short; the issue is missing up-to-date knowledge and ungrounded generation." },
+          { key: "C", text: "Supervised label imbalance and SQL injection", exp: "Incorrect. Neither concept explains post-cutoff fabrication in a standalone LLM." },
+          { key: "D", text: "Training data freshness cutoff and hallucination", exp: "Correct. Base LLMs cannot know events after their pre-training cutoff and may probabilistically fabricate plausible-sounding citations (hallucination) when ungrounded." }
         ],
-        correct: ["A"],
+        correct: ["D"],
         overall: "Standalone LLMs are bounded by their training cutoff and predict likely tokens rather than verifying truth—which is why grounding and RAG are essential for current facts."
       },
-
-      // DOMAIN 2: Google Cloud's Gen AI Offerings (5 questions)
       {
         id: 5,
+        domain: DOMAINS[0],
+        type: "single",
+        framework: "Tokens & Context Windows",
+        question: "A construction group pastes a 180-page engineering tender PDF plus 45 minutes of chat history into an older small-context LLM. Later answers suddenly forget key safety clauses from page 3 of the tender. Which architectural constraint caused those early clauses to drop out?",
+        options: [
+          { key: "A", text: "The model automatically deleted page 3 to comply with SynthID watermarking rules.", exp: "Incorrect. SynthID watermarks generated media/text and does not erase input prompt pages." },
+          { key: "B", text: "The combined prompt, document, and conversation exceeded the model's maximum context window token limit.", exp: "Correct. An LLM's context window caps total input + conversation + output tokens in a single request; once exceeded, earlier tokens are truncated or fall outside attention." },
+          { key: "C", text: "Top-p sampling permanently overwrote the model's pre-trained weights mid-chat.", exp: "Incorrect. Top-p is a runtime decoding threshold and never modifies model weights." },
+          { key: "D", text: "Tokenization converts PDFs into lossy JPEG thumbnails before reading.", exp: "Incorrect. Text tokens represent sub-word units (~4 English characters per token), not JPEG thumbnails." }
+        ],
+        correct: ["B"],
+        overall: "Every transformer LLM has a finite context window measured in tokens; long-context Gemini models or RAG retrieval prevent critical early facts from dropping out."
+      },
+
+      // DOMAIN 2: Google Cloud's Gen AI Offerings (5 questions — 35% weight)
+      {
+        id: 6,
         domain: DOMAINS[1],
         type: "single",
         framework: "Vertex AI vs Google AI Studio",
         question: "A startup developer prototyped a Gemini prompt in Google AI Studio over the weekend. Now an enterprise healthcare customer wants to deploy the workflow in production with IAM role controls, VPC Service Controls, Customer-Managed Encryption Keys (CMEK), and regional data residency. Where should the team migrate?",
         options: [
-          { key: "A", text: "Vertex AI on Google Cloud", exp: "Correct. Google AI Studio is built for rapid individual prototyping, whereas Vertex AI provides full enterprise security, IAM, VPC-SC, CMEK, SLAs, and MLOps." },
-          { key: "B", text: "Consumer Gemini mobile app", exp: "Incorrect. Consumer apps lack enterprise API governance, VPC-SC, and CMEK." },
-          { key: "C", text: "Google Docs offline mode", exp: "Incorrect. Google Docs is a document editor, not an enterprise AI application platform." },
+          { key: "A", text: "Consumer Gemini mobile app", exp: "Incorrect. Consumer apps lack enterprise API governance, VPC-SC, and CMEK." },
+          { key: "B", text: "Google Docs offline mode", exp: "Incorrect. Google Docs is a document editor, not an enterprise AI application platform." },
+          { key: "C", text: "Vertex AI on Google Cloud", exp: "Correct. Google AI Studio is built for rapid individual prototyping, whereas Vertex AI provides full enterprise security, IAM, VPC-SC, CMEK, SLAs, and MLOps." },
           { key: "D", text: "Cloud Storage static website hosting", exp: "Incorrect. Cloud Storage hosts objects and static assets rather than managed LLM inference endpoints." }
         ],
-        correct: ["A"],
+        correct: ["C"],
         overall: "Exam rule of thumb: Google AI Studio = fast developer prototyping; Vertex AI = production enterprise AI with IAM, VPC-SC, CMEK, and governance."
       },
       {
-        id: 6,
+        id: 7,
         domain: DOMAINS[1],
         type: "single",
         framework: "Gemini Model Selection",
@@ -409,146 +430,131 @@
         overall: "Know Google's model lineup: Gemini Pro (complex reasoning), Gemini Flash (speed & cost at scale), Gemini Nano (on-device), Imagen (image), Veo (video), Chirp (speech), Gemma (open weights)."
       },
       {
-        id: 7,
+        id: 8,
         domain: DOMAINS[1],
         type: "single",
         framework: "Google Agentspace",
         question: "A global engineering firm has knowledge siloed across SharePoint, Jira, Confluence, Google Drive, and Salesforce. Employees waste hours hunting for project history and want a single enterprise-wide AI search and agent hub that respects existing source permissions. Which Google Cloud offering directly addresses this?",
         options: [
-          { key: "A", text: "Google Agentspace", exp: "Correct. Google Agentspace unifies enterprise search, multimodal Q&A, and custom AI agents across third-party SaaS repositories while honoring source-level ACLs." },
-          { key: "B", text: "Cloud Run", exp: "Incorrect. Cloud Run is a serverless container runtime, not a turnkey cross-SaaS enterprise AI search and agent hub." },
-          { key: "C", text: "Imagen 3", exp: "Incorrect. Imagen generates images and does not index enterprise SaaS connectors." },
-          { key: "D", text: "BigQuery Omni", exp: "Incorrect. BigQuery Omni runs multi-cloud SQL analytics, not enterprise SaaS AI search and agent orchestration." }
+          { key: "A", text: "Cloud Run", exp: "Incorrect. Cloud Run is a serverless container runtime, not a turnkey cross-SaaS enterprise AI search and agent hub." },
+          { key: "B", text: "Imagen 3", exp: "Incorrect. Imagen generates images and does not index enterprise SaaS connectors." },
+          { key: "C", text: "BigQuery Omni", exp: "Incorrect. BigQuery Omni runs multi-cloud SQL analytics, not enterprise SaaS AI search and agent orchestration." },
+          { key: "D", text: "Google Agentspace", exp: "Correct. Google Agentspace (Gemini Enterprise) unifies enterprise search, multimodal Q&A, and custom AI agents across third-party SaaS repositories while honoring source-level ACLs." }
         ],
-        correct: ["A"],
+        correct: ["D"],
         overall: "Google Agentspace is Google Cloud's flagship offering for unified enterprise search, cross-SaaS knowledge synthesis, and enterprise AI agents."
       },
       {
-        id: 8,
+        id: 9,
         domain: DOMAINS[1],
         type: "single",
         framework: "NotebookLM Plus",
         question: "A pharmaceutical regulatory team wants to upload 40 clinical trial PDFs and FDA guidance memos so analysts can ask strictly source-grounded questions with inline citations and even listen to an AI-generated audio briefing during commutes—without writing any code. Which Google offering fits best?",
         options: [
-          { key: "A", text: "NotebookLM Plus", exp: "Correct. NotebookLM Plus gives enterprise teams a no-code, source-grounded research workspace with inline citations and Audio Overviews strictly over uploaded sources." },
-          { key: "B", text: "Vertex AI Model Garden open-weights training cluster", exp: "Incorrect. Managing custom GPU/TPU clusters requires heavy ML engineering and is overkill for no-code document synthesis." },
+          { key: "A", text: "Vertex AI Model Garden open-weights training cluster", exp: "Incorrect. Managing custom GPU/TPU clusters requires heavy ML engineering and is overkill for no-code document synthesis." },
+          { key: "B", text: "NotebookLM Plus", exp: "Correct. NotebookLM Plus gives enterprise teams a no-code, source-grounded research workspace with inline citations and Audio Overviews strictly over uploaded sources." },
           { key: "C", text: "Cloud Spanner", exp: "Incorrect. Cloud Spanner is a globally distributed relational database." },
           { key: "D", text: "Compute Engine Spot VMs", exp: "Incorrect. Raw VMs do not provide a no-code grounded research and audio-briefing workspace." }
         ],
-        correct: ["A"],
+        correct: ["B"],
         overall: "Choose NotebookLM / NotebookLM Plus when users need no-code, strictly source-grounded Q&A, study guides, and audio overviews over a curated set of uploaded documents."
       },
       {
-        id: 9,
+        id: 10,
         domain: DOMAINS[1],
         type: "multi",
         framework: "Model Garden & BigQuery ML",
-        question: "A retail analytics team stores 50 TB of customer product reviews inside BigQuery and wants to run sentiment summarization with Gemini directly via SQL, while also reserving the option to evaluate third-party open models like Llama or Mistral in a unified enterprise catalog. Which TWO Google Cloud capabilities support these requirements? (Select TWO)",
+        question: "A retail analytics team stores 50 TB of customer product reviews inside BigQuery and wants to run sentiment summarization with Gemini directly via SQL (ML.GENERATE_TEXT), while also reserving the option to evaluate third-party open models like Llama or Mistral in a unified enterprise catalog. Which TWO Google Cloud capabilities support these requirements? (Select TWO)",
         options: [
-          { key: "A", text: "BigQuery ML (calling remote Gemini models directly from SQL without moving data)", exp: "Correct. BigQuery ML lets analysts invoke Vertex AI foundation models directly on warehouse tables via SQL, avoiding costly petabyte data movement." },
-          { key: "B", text: "Vertex AI Model Garden (unified catalog of Google, open-weight, and partner models)", exp: "Correct. Model Garden provides governed access to Gemini alongside open and partner models such as Gemma, Llama, Mistral, and Claude." },
-          { key: "C", text: "Google Meet live captions", exp: "Incorrect. Meet captions transcribe video calls and do not run SQL warehouse analytics or host open models." },
-          { key: "D", text: "Cloud DNS", exp: "Incorrect. Cloud DNS manages domain name resolution." },
+          { key: "A", text: "Google Meet live captions", exp: "Incorrect. Meet captions transcribe video calls and do not run SQL warehouse analytics or host open models." },
+          { key: "B", text: "BigQuery ML (calling remote Gemini models directly from SQL without moving data)", exp: "Correct. BigQuery ML (ML.GENERATE_TEXT) lets analysts invoke Vertex AI foundation models directly on warehouse tables via SQL, avoiding costly petabyte data movement." },
+          { key: "C", text: "Cloud DNS", exp: "Incorrect. Cloud DNS manages domain name resolution." },
+          { key: "D", text: "Vertex AI Model Garden (unified catalog of 200+ Google, open-weight, and partner models)", exp: "Correct. Model Garden provides governed access to Gemini alongside open and partner models such as Gemma, Llama, Mistral, and Claude." },
           { key: "E", text: "Firebase Hosting", exp: "Incorrect. Firebase Hosting serves static web applications." }
         ],
-        correct: ["A", "B"],
-        overall: "BigQuery ML brings Gen AI directly to warehouse data via SQL, and Vertex AI Model Garden delivers Google's open-ecosystem model choice."
+        correct: ["B", "D"],
+        overall: "BigQuery ML brings Gen AI directly to warehouse data via SQL, and Vertex AI Model Garden delivers Google's 200+ model enterprise catalog."
       },
 
-      // DOMAIN 3: Techniques to Improve Gen AI Model Output (3 questions)
+      // DOMAIN 3: Techniques to Improve Gen AI Model Output (3 questions — 20% weight)
       {
-        id: 10,
+        id: 11,
         domain: DOMAINS[2],
         type: "single",
         framework: "Prompt Engineering Progression",
-        question: "A product team's customer-service summarizer occasionally omits order numbers and writes overly verbose paragraphs. They have not yet optimized their prompts. What should the team try FIRST to achieve the fastest, lowest-cost improvement?",
+        question: "A product team's customer-service summarizer occasionally omits order numbers and returns inconsistent prose instead of structured JSON. They have not yet optimized their prompts. What should the team try FIRST to achieve the fastest, lowest-cost improvement?",
         options: [
-          { key: "A", text: "Iterate on prompt engineering using clear system instructions, few-shot examples, and an explicit output schema.", exp: "Correct. Prompt engineering (system instructions + few-shot examples + format rules) is always the fastest, lowest-cost first step before considering RAG or fine-tuning." },
-          { key: "B", text: "Pre-train a new 70-billion-parameter foundation model on Cloud TPUs from scratch.", exp: "Incorrect. Pre-training from scratch costs millions of dollars and months of effort for a simple formatting issue." },
-          { key: "C", text: "Immediately collect 50,000 human-ranked preference pairs for full RLHF training.", exp: "Incorrect. RLHF is expensive and premature before testing prompt engineering." },
-          { key: "D", text: "Replace the LLM with a diffusion model.", exp: "Incorrect. Diffusion models generate images/video, not structured text summaries." }
+          { key: "A", text: "Pre-train a new 70-billion-parameter foundation model on Cloud TPUs from scratch.", exp: "Incorrect. Pre-training from scratch costs millions of dollars and months of effort for a simple formatting issue." },
+          { key: "B", text: "Immediately collect 50,000 human-ranked preference pairs for full RLHF training.", exp: "Incorrect. RLHF is expensive and premature before testing prompt engineering." },
+          { key: "C", text: "Iterate on prompt engineering using clear system instructions, few-shot examples, and an explicit structured JSON schema.", exp: "Correct. Prompt engineering (system instructions + few-shot examples + structured JSON output) is always the fastest, lowest-cost first step before considering RAG or fine-tuning." },
+          { key: "D", text: "Replace the LLM with a diffusion model.", exp: "Incorrect. Diffusion models generate images/video, not structured JSON summaries." }
         ],
-        correct: ["A"],
-        overall: "Google Cloud best practice follows a cost/effort ladder: Prompt Engineering first &rarr; Grounding / RAG for dynamic knowledge &rarr; PEFT/LoRA fine-tuning for specialized style or narrow task accuracy."
+        correct: ["C"],
+        overall: "Google Cloud best practice follows a cost/effort ladder: Prompt Engineering first → Grounding / RAG for dynamic knowledge → PEFT/LoRA or Adapter Tuning for specialized style or narrow task accuracy."
       },
       {
-        id: 11,
+        id: 12,
         domain: DOMAINS[2],
         type: "single",
         framework: "RAG vs Fine-Tuning",
         question: "A wealth-management firm needs its advisor assistant to answer client questions using real-time daily fund prospectuses with clickable source citations, AND to avoid stale figures when funds rebalance overnight. Which technique is MOST appropriate?",
         options: [
-          { key: "A", text: "Retrieval-Augmented Generation (RAG) with Grounding over an up-to-date enterprise vector store", exp: "Correct. RAG retrieves current prospectuses at query time, supplies verifiable citations, and reflects overnight updates immediately without retraining weights." },
-          { key: "B", text: "Full supervised fine-tuning every midnight on the entire fund archive", exp: "Incorrect. Daily full fine-tuning is expensive, slow, risks catastrophic forgetting, and still does not provide native source citations." },
-          { key: "C", text: "Zero-shot prompting with temperature raised to 1.0", exp: "Incorrect. Zero-shot prompting without retrieval cannot access private real-time prospectuses." },
-          { key: "D", text: "Model quantization to 4-bit integers", exp: "Incorrect. Quantization reduces memory footprint and latency but does not add fresh external facts." }
+          { key: "A", text: "Full supervised fine-tuning every midnight on the entire fund archive", exp: "Incorrect. Daily full fine-tuning is expensive, slow, risks catastrophic forgetting, and still does not provide native source citations." },
+          { key: "B", text: "Zero-shot prompting with temperature raised to 1.0", exp: "Incorrect. Zero-shot prompting without retrieval cannot access private real-time prospectuses." },
+          { key: "C", text: "Model quantization to 4-bit integers", exp: "Incorrect. Quantization reduces memory footprint and latency but does not add fresh external facts." },
+          { key: "D", text: "Retrieval-Augmented Generation (RAG) with Grounding over an up-to-date Vertex AI Vector Search store", exp: "Correct. RAG retrieves current prospectuses at query time, supplies verifiable citations, and reflects overnight updates immediately without retraining weights." }
         ],
-        correct: ["A"],
+        correct: ["D"],
         overall: "Choose RAG + Grounding whenever accuracy depends on fresh, private, or rapidly changing facts and verifiable citations."
       },
       {
-        id: 12,
+        id: 13,
         domain: DOMAINS[2],
         type: "multi",
         framework: "Cost & Latency Optimization",
         question: "A legal-tech SaaS app sends the same 180-page master services agreement as context in 5,000 user queries per week, driving up token bills and latency. Additionally, the team wants to move a high-volume clause-tagging workflow from Gemini Pro to a smaller, faster model without losing domain accuracy. Which TWO techniques best achieve these goals? (Select TWO)",
         options: [
           { key: "A", text: "Context caching on Vertex AI so the repeated 180-page agreement is processed once and reused across queries at lower cost", exp: "Correct. Context caching avoids re-paying full input-token processing costs for large static documents sent repeatedly." },
-          { key: "B", text: "Model distillation (using a larger teacher model's outputs to train a smaller, faster student model for clause tagging)", exp: "Correct. Distillation transfers specialized task quality from a large model to a compact, low-latency, lower-cost model." },
-          { key: "C", text: "Increasing top-k to the full vocabulary size on every request", exp: "Incorrect. Increasing top-k does not cache static context or shrink model inference cost." },
+          { key: "B", text: "Increasing top-k to the full vocabulary size on every request", exp: "Incorrect. Increasing top-k does not cache static context or shrink model inference cost." },
+          { key: "C", text: "Model distillation (using a larger teacher model's outputs to train a smaller, faster student model for clause tagging)", exp: "Correct. Distillation transfers specialized task quality from a large model to a compact, low-latency, lower-cost model." },
           { key: "D", text: "Turning off all system instructions to save 20 tokens", exp: "Incorrect. Removing system instructions degrades accuracy while barely affecting a 180-page prompt cost." },
           { key: "E", text: "Converting the 180-page PDF into a 4K video file before uploading", exp: "Incorrect. Converting text to video dramatically increases token count and latency." }
         ],
-        correct: ["A", "B"],
+        correct: ["A", "C"],
         overall: "Context caching slashes repeated-document token costs, while model distillation compresses specialized accuracy into smaller, cheaper models."
       },
 
-      // DOMAIN 4: Business Strategies for a Successful Gen AI Solution (3 questions)
-      {
-        id: 13,
-        domain: DOMAINS[3],
-        type: "single",
-        framework: "Responsible AI — SynthID",
-        question: "A global news publisher uses Google Cloud's Imagen and Veo models to produce illustrative graphics and explainer clips. To uphold editorial transparency and help downstream platforms verify AI-generated media even after cropping or compression, which Google technology should the publisher enable?",
-        options: [
-          { key: "A", text: "SynthID", exp: "Correct. SynthID embeds imperceptible digital watermarks directly into AI-generated images, video, audio, and text that remain detectable even after common edits like cropping or compression." },
-          { key: "B", text: "Cloud Armor DDoS protection", exp: "Incorrect. Cloud Armor protects web endpoints from network/L7 attacks rather than watermarking AI-generated media." },
-          { key: "C", text: "Cloud NAT", exp: "Incorrect. Cloud NAT handles outbound network address translation." },
-          { key: "D", text: "Identity-Aware Proxy (IAP)", exp: "Incorrect. IAP controls user access to web apps rather than provenance watermarking." }
-        ],
-        correct: ["A"],
-        overall: "Remember the two signature Google Cloud Responsible AI & safety tools: SynthID (imperceptible AI provenance watermarking) and Model Armor (inline prompt-injection & sensitive-data defense)."
-      },
+      // DOMAIN 4: Business Strategies for a Successful Gen AI Solution (2 questions — 15% weight)
       {
         id: 14,
         domain: DOMAINS[3],
         type: "single",
-        framework: "AI Security — Model Armor & Enterprise Privacy",
-        question: "A European bank's CISO is reviewing a proposed customer-facing Vertex AI chatbot. The CISO requires inline protection against prompt injection and accidental PII leakage in prompts/responses, plus contractual assurance that customer chat data will never train Google's foundation models. Which Google Cloud posture satisfies BOTH requirements?",
+        framework: "Responsible AI — Model Armor, SynthID & Data Governance",
+        question: "A European bank's CISO is reviewing a proposed customer-facing Vertex AI chatbot. The CISO requires inline protection against prompt injection, jailbreaks, malicious URLs, and PII leakage in prompts/responses, plus contractual assurance that customer chat data will never train Google's foundation models. Which Google Cloud posture satisfies BOTH requirements?",
         options: [
-          { key: "A", text: "Enable Vertex AI Model Armor for inline prompt/response screening, paired with Vertex AI's enterprise data governance guarantee (customer data is never used to train Google's foundation models) and Zero Data Retention.", exp: "Correct. Model Armor screens prompts and responses for prompt injection, jailbreaks, and sensitive data, while Vertex AI enterprise terms guarantee customer data is not used to train Google's base models." },
-          { key: "B", text: "Run the chatbot on a personal free-tier consumer account and ask users not to enter PII.", exp: "Incorrect. Consumer accounts lack enterprise privacy guarantees, Model Armor, and compliance controls." },
-          { key: "C", text: "Disable all logging and safety filters so prompts are never inspected.", exp: "Incorrect. Disabling safety screening removes prompt-injection and PII protections." },
+          { key: "A", text: "Enable Vertex AI Model Armor for inline prompt/response screening, paired with Vertex AI's enterprise data governance commitment (customer data is never used to train Google's foundation models), Zero Data Retention, and VPC Service Controls.", exp: "Correct. Model Armor screens prompts and responses for prompt injection, jailbreaks, PII, and malicious URLs, while Vertex AI enterprise terms guarantee customer data is not used to train Google's base models." },
+          { key: "B", text: "Enable SynthID watermarking alone and run the chatbot on a free consumer account.", exp: "Incorrect. SynthID embeds provenance watermarks in generated media/text—it does not block prompt injection or provide enterprise data governance." },
+          { key: "C", text: "Disable all safety filters and logging so prompts are never inspected.", exp: "Incorrect. Disabling safety screening removes prompt-injection and PII protections." },
           { key: "D", text: "Fine-tune Gemini on all customer bank statements so the model memorizes which data to hide.", exp: "Incorrect. Training on raw customer financial records increases leakage risk and violates data-minimization principles." }
         ],
         correct: ["A"],
-        overall: "Vertex AI guarantees customer data is not used to train Google's foundation models, and Model Armor adds inline defense against prompt injection, jailbreaks, and PII leakage."
+        overall: "Know the distinct roles: Model Armor = inline prompt-injection/jailbreak/PII/URL defense; SynthID = imperceptible AI provenance watermarking; Vertex AI = zero-training guarantee, ZDR, CMEK, VPC-SC, and Generative AI IP Indemnification."
       },
       {
         id: 15,
         domain: DOMAINS[3],
         type: "multi",
-        framework: "Pilot-to-Production & Change Management",
-        question: "An insurance enterprise completed a promising Gen AI claims-summarization pilot, but adoption stalled after launch because adjusters distrusted the summaries and compliance teams were only consulted after go-live. Which TWO organizational practices best prevent this failure when scaling Gen AI?",
+        framework: "Build vs. Buy, AI CoE & Token Economics",
+        question: "An insurance enterprise completed a promising Gen AI claims-summarization pilot, but adoption stalled after launch because adjusters distrusted the summaries, compliance teams were only consulted after go-live, and inference costs spiked from routing every simple classification to the largest reasoning model. Which TWO strategic practices best fix this rollout? (Select TWO)",
         options: [
-          { key: "A", text: "Establish a cross-functional AI Center of Excellence (CoE) involving business, IT, legal, risk, and security from pilot inception.", exp: "Correct. Early cross-functional governance prevents late compliance blockers and aligns business value with risk controls." },
-          { key: "B", text: "Invest in role-specific AI literacy training, human-in-the-loop review workflows, and measurable adoption KPIs.", exp: "Correct. Change management, hands-on training, and clear KPIs build user trust and drive sustained production ROI." },
-          { key: "C", text: "Mandate that adjusters accept 100% of AI summaries without reading them to boost speed metrics.", exp: "Incorrect. Removing human oversight in regulated claims processing increases error liability and erodes trust." },
-          { key: "D", text: "Keep the Gen AI roadmap confidential within the engineering team until company-wide launch day.", exp: "Incorrect. Siloed launches without stakeholder input are the exact cause of adoption failure." },
-          { key: "E", text: "Measure pilot success solely by total tokens consumed per month.", exp: "Incorrect. Token volume measures spend, not business value or ROI." }
+          { key: "A", text: "Mandate that adjusters accept 100% of AI summaries without reading them to boost speed metrics.", exp: "Incorrect. Removing human-in-the-loop oversight in regulated claims processing increases error liability and erodes trust." },
+          { key: "B", text: "Establish a cross-functional AI Center of Excellence (CoE) with business, IT, legal, and security plus role-specific AI literacy training and human-in-the-loop workflows.", exp: "Correct. Early cross-functional CoE governance prevents late compliance blockers, while AI literacy and HITL workflows build adjuster trust and sustained adoption." },
+          { key: "C", text: "Build a brand-new 100B-parameter foundation model from scratch for basic email drafting.", exp: "Incorrect. Building from scratch violates Build-vs-Buy-vs-Tune economics when managed Workspace or Vertex AI models already solve the task." },
+          { key: "D", text: "Measure pilot success solely by total tokens consumed per month.", exp: "Incorrect. Token volume measures spend, not business value or ROI." },
+          { key: "E", text: "Optimize ROI/TCO token economics by routing high-volume simple classification to Gemini Flash while reserving Gemini Pro for complex claims reasoning.", exp: "Correct. Model routing right-sizes cost and latency to task complexity, protecting ROI as workloads scale to production." }
         ],
-        correct: ["A", "B"],
-        overall: "Successful Gen AI transformation is as much organizational as technical: pair an early cross-functional CoE with AI literacy, human-in-the-loop workflows, and business-outcome KPIs."
+        correct: ["B", "E"],
+        overall: "Scaling Gen AI requires organizational alignment (cross-functional AI CoE, literacy training, HITL, outcome KPIs) paired with smart Build-vs-Buy-vs-Tune choices and model-routing token economics."
       }
     ];
 
@@ -582,14 +588,21 @@
       idx = 0;
       answers = [];
       startTime = Date.now();
+      const timerEnabled = $("opt-timer") ? $("opt-timer").checked : true;
       $("screen-start").classList.add("hidden");
       $("screen-results").classList.add("hidden");
       $("screen-quiz").classList.remove("hidden");
       if (timerHandle) clearInterval(timerHandle);
-      timerHandle = setInterval(() => {
-        const elapsed = Math.floor((Date.now() - startTime) / 1000);
-        $("q-timer").textContent = formatTime(elapsed);
-      }, 1000);
+      if (timerEnabled) {
+        $("q-timer").textContent = "00:00";
+        $("q-timer").classList.remove("hidden");
+        timerHandle = setInterval(() => {
+          const elapsed = Math.floor((Date.now() - startTime) / 1000);
+          $("q-timer").textContent = formatTime(elapsed);
+        }, 1000);
+      } else {
+        $("q-timer").textContent = "Untimed";
+      }
       renderQuestion();
     }
 
