@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP Generative AI Leader Free 15-Question Diagnostic Quiz</title>
+  <meta name="description" content="Free 15-question Google Cloud Certified Generative AI Leader diagnostic quiz with instant option-by-option explanations and 4-domain score breakdown." />
+  <meta property="og:title" content="GCP Generative AI Leader Free 15-Question Diagnostic Quiz" />
+  <meta property="og:description" content="Benchmark your Google Cloud Generative AI Leader readiness across Gen AI Fundamentals, Google Cloud Offerings, Output Improvement, and Business Strategy." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0a1120;
+      --bg-elev: #111b30;
+      --bg-card: #16233d;
+      --border: #253659;
+      --text: #e8effb;
+      --muted: #98a9c4;
+      --accent: #4285f4;
+      --accent-soft: rgba(66, 133, 244, 0.14);
+      --green: #34a853;
+      --green-soft: rgba(52, 168, 83, 0.15);
+      --amber: #fbbc05;
+      --amber-soft: rgba(251, 188, 5, 0.15);
+      --red: #ea4335;
+      --red-soft: rgba(234, 67, 53, 0.15);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162a4f 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #7cb0ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; }
+    .brand-badge {
+      background: var(--accent-soft); color: #8ab4f8; border: 1px solid rgba(66,133,244,0.4);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .topbar-links { display: flex; gap: 16px; font-size: 0.88rem; }
+    .topbar-links a { color: var(--muted); }
+    .topbar-links a:hover { color: #8ab4f8; }
+    .card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .hidden { display: none !important; }
+    .hero-eyebrow {
+      display: inline-block; background: var(--accent-soft); color: #8ab4f8;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.2; margin-bottom: 12px; }
+    .lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 26px;
+    }
+    .stat-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; text-align: center;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: #8ab4f8; }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .domain-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .pill {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-size: 0.82rem; color: #cbd5e1;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.98rem;
+      border: none; border-radius: 10px; padding: 13px 24px; cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); text-decoration: none; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .quiz-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 14px; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted);
+    }
+    .domain-tag {
+      background: var(--accent-soft); color: #8ab4f8; border: 1px solid rgba(66,133,244,0.35);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    .type-tag {
+      background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251,188,5,0.4);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .progress-track {
+      width: 100%; height: 8px; background: #1e2d4a; border-radius: 999px;
+      overflow: hidden; margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--green));
+      width: 0%; transition: width 0.25s ease;
+    }
+    .question-text { font-size: 1.12rem; font-weight: 600; margin-bottom: 18px; color: #f8fafc; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .option-btn {
+      display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 14px 16px; color: var(--text); font-size: 0.96rem; cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: #1c2c4d; }
+    .option-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .option-btn.correct { border-color: var(--green); background: var(--green-soft); }
+    .option-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+    .option-btn:disabled { cursor: default; }
+    .opt-key {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.82rem; color: var(--muted);
+    }
+    .option-btn.selected .opt-key { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .option-btn.correct .opt-key { background: var(--green); color: #fff; border-color: var(--green); }
+    .option-btn.wrong .opt-key { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .feedback-box {
+      margin-top: 18px; padding: 18px; border-radius: 12px;
+      background: #0e1729; border: 1px solid var(--border);
+    }
+    .feedback-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 10px; font-weight: 700;
+    }
+    .feedback-header.ok { color: #6ee7b7; }
+    .feedback-header.bad { color: #fca5a5; }
+    .fw-badge {
+      font-size: 0.75rem; background: rgba(255,255,255,0.07); color: #cbd5e1;
+      padding: 3px 9px; border-radius: 999px; font-weight: 600;
+    }
+    .overall-exp { font-size: 0.93rem; color: #dbe5f3; margin-bottom: 12px; }
+    .opt-exp-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.88rem; color: var(--muted); }
+    .opt-exp-list li { padding-left: 10px; border-left: 2px solid var(--border); }
+    .opt-exp-list li.is-correct { border-left-color: var(--green); color: #d1fae5; }
+
+    .score-hero {
+      display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center;
+      margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 600px) { .score-hero { grid-template-columns: 1fr; text-align: center; } .score-ring { margin: 0 auto; } }
+    .score-ring {
+      width: 148px; height: 148px; border-radius: 50%;
+      background: conic-gradient(var(--accent) var(--pct, 0%), #1e2d4a 0%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .score-ring-inner {
+      width: 120px; height: 120px; border-radius: 50%; background: var(--bg-elev);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .score-pct { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+    .score-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .verdict-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .verdict-pass { background: var(--green-soft); color: #6ee7b7; }
+    .verdict-close { background: var(--amber-soft); color: var(--amber); }
+    .verdict-low { background: var(--red-soft); color: #fca5a5; }
+
+    .domain-breakdown { display: flex; flex-direction: column; gap: 14px; margin: 18px 0 26px; }
+    .dom-row { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; }
+    .dom-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 7px; gap: 8px; }
+    .dom-bar { height: 8px; background: #1e2d4a; border-radius: 999px; overflow: hidden; }
+    .dom-fill { height: 100%; border-radius: 999px; }
+
+    .cta-card {
+      background: linear-gradient(135deg, rgba(66,133,244,0.16), rgba(52,168,83,0.12));
+      border: 1.5px solid rgba(66,133,244,0.5); border-radius: var(--radius);
+      padding: 24px; margin: 24px 0;
+    }
+    .cta-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .cta-card p { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 16px; }
+    .coupon-pill {
+      display: inline-block; background: rgba(52,168,83,0.22); color: #86efac;
+      border: 1px dashed var(--green); padding: 4px 11px; border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; margin-bottom: 14px;
+    }
+    .companion-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-top: 20px; display: flex; justify-content: space-between;
+      align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .review-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin-top: 12px;
+    }
+    .footer {
+      text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 36px;
+      padding-top: 18px; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">GCP GEN AI</span>
+        <span>Generative AI Leader Diagnostic</span>
+      </div>
+      <nav class="topbar-links">
+        <a id="nav-repo" href="https://github.com/maansinghsidhu/gcp-genai-leader-study-guide" target="_blank" rel="noopener">Study Guide (GitHub)</a>
+        <a id="nav-companion" href="https://maansinghsidhu.github.io/comptia-secai-plus-cy0-001-study-guide/" target="_blank" rel="noopener">CompTIA SecAI+ Quiz</a>
+      </nav>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="screen-start" class="card">
+      <span class="hero-eyebrow">Free 2026 Exam Readiness Check</span>
+      <h1>Google Cloud Generative AI Leader 15-Question Diagnostic Quiz</h1>
+      <p class="lead">
+        Test your readiness across all four official Google Cloud Certified Generative AI Leader domains with 15 original scenario questions, option-by-option explanations, and a domain score breakdown.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val">15</div><div class="stat-lbl">Scenario Questions</div></div>
+        <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl">Official Domains</div></div>
+        <div class="stat-box"><div class="stat-val">~10 min</div><div class="stat-lbl">Avg. Completion</div></div>
+        <div class="stat-box"><div class="stat-val">100%</div><div class="stat-lbl">Free &amp; No Signup</div></div>
+      </div>
+      <div class="domain-pills">
+        <span class="pill">1. Fundamentals of Gen AI (30%)</span>
+        <span class="pill">2. Google Cloud Offerings (35%)</span>
+        <span class="pill">3. Output Improvement (20%)</span>
+        <span class="pill">4. Business Strategy &amp; Responsible AI (15%)</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn-start" class="btn">Start 15-Question Diagnostic &rarr;</button>
+        <a id="btn-study-guide" class="btn btn-secondary" href="https://github.com/maansinghsidhu/gcp-genai-leader-study-guide" target="_blank" rel="noopener">Read GCP Study Guide</a>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="quiz-meta">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="q-counter" style="font-weight:700;color:var(--text);">Question 1 of 15</span>
+          <span id="q-domain" class="domain-tag"></span>
+          <span id="q-type" class="type-tag hidden">Select TWO</span>
+        </div>
+        <span id="q-timer">00:00</span>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="q-text" class="question-text"></div>
+      <div id="options-list" class="options-list"></div>
+      <div class="btn-row">
+        <button id="btn-submit" class="btn" disabled>Check Answer</button>
+        <button id="btn-next" class="btn btn-green hidden">Next Question &rarr;</button>
+      </div>
+      <div id="feedback-box" class="feedback-box hidden"></div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="screen-results" class="card hidden">
+      <div class="score-hero">
+        <div id="score-ring" class="score-ring">
+          <div class="score-ring-inner">
+            <div id="score-pct" class="score-pct">0%</div>
+            <div id="score-raw" class="score-sub">0 / 15</div>
+          </div>
+        </div>
+        <div>
+          <span id="verdict-badge" class="verdict-badge"></span>
+          <h2 id="verdict-title" style="font-size:1.45rem;margin-bottom:6px;"></h2>
+          <p id="verdict-desc" style="color:var(--muted);font-size:0.94rem;"></p>
+          <p id="time-summary" style="color:#8ab4f8;font-size:0.86rem;margin-top:8px;font-weight:600;"></p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.08rem;margin-bottom:4px;">Domain Score Breakdown</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">Target 80%+ in every domain before booking the $99 Google Cloud exam.</p>
+      <div id="domain-breakdown" class="domain-breakdown"></div>
+
+      <div id="udemy-cta" class="cta-card"></div>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <button id="btn-review" class="btn btn-secondary">Review All 15 Answers</button>
+        <button id="btn-copy" class="btn btn-secondary">Copy Score Summary</button>
+        <button id="btn-retake" class="btn">Retake Quiz</button>
+      </div>
+
+      <div id="companion-box" class="companion-card"></div>
+      <div id="review-container" class="hidden" style="margin-top:20px;"></div>
+    </section>
+
+    <footer class="footer">
+      Independent open-source Google Cloud Generative AI Leader study resource. Not affiliated with or endorsed by Google LLC.
+    </footer>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    const DOMAINS = [
+      "Fundamentals of Gen AI",
+      "Google Cloud's Gen AI Offerings",
+      "Techniques to Improve Gen AI Model Output",
+      "Business Strategies for a Successful Gen AI Solution"
+    ];
+
+    const QUESTIONS = [
+      // DOMAIN 1: Fundamentals of Gen AI (4 questions)
+      {
+        id: 1,
+        domain: DOMAINS[0],
+        type: "single",
+        framework: "AI/ML Hierarchy",
+        question: "A regional airline's VP of Operations wants two capabilities: (1) forecasting exact passenger no-show counts per flight from historical booking tables, and (2) drafting personalized rebooking apologies for disrupted travelers. How should the AI leader categorize these two workloads?",
+        options: [
+          { key: "A", text: "Forecasting passenger counts is a discriminative/predictive ML task; drafting rebooking apologies is a Generative AI task.", exp: "Correct. Predictive/discriminative ML forecasts numerical or categorical outcomes from structured history, whereas Generative AI creates new natural-language content." },
+          { key: "B", text: "Both tasks require training a text-to-image diffusion model from scratch.", exp: "Incorrect. Diffusion models synthesize visual media and are unsuited to tabular forecasting or text drafting." },
+          { key: "C", text: "Forecasting passenger counts is Generative AI; drafting apologies is unsupervised anomaly clustering.", exp: "Incorrect. This reverses the two paradigms." },
+          { key: "D", text: "Neither task uses machine learning because airline bookings are deterministic.", exp: "Incorrect. No-show forecasting is a classic supervised ML problem." }
+        ],
+        correct: ["A"],
+        overall: "Matching the right AI paradigm to the business problem—discriminative/predictive ML for structured forecasting vs. Generative AI for content creation—is foundational on the exam."
+      },
+      {
+        id: 2,
+        domain: DOMAINS[0],
+        type: "single",
+        framework: "Embeddings & Semantic Search",
+        question: "A furniture retailer's catalog search fails when shoppers type 'compact sofa for a studio apartment' because product listings only use the phrase 'small loveseat.' Which Gen AI building block solves this vocabulary gap?",
+        options: [
+          { key: "A", text: "Vector embeddings that map semantically similar phrases close together in high-dimensional space", exp: "Correct. Embeddings capture semantic meaning rather than exact keywords, matching 'compact sofa' with 'small loveseat' via vector similarity." },
+          { key: "B", text: "Increasing the LLM temperature to 1.5 during SQL keyword lookup", exp: "Incorrect. Temperature controls generative sampling randomness, not semantic catalog indexing." },
+          { key: "C", text: "Compressing product photos with lossless PNG encoding", exp: "Incorrect. Image compression does not enable semantic text matching." },
+          { key: "D", text: "Shortening the model's context window to 256 tokens", exp: "Incorrect. Context window size does not solve keyword mismatch." }
+        ],
+        correct: ["A"],
+        overall: "Vector embeddings represent text, images, or audio as numerical coordinates so search engines can match intent and meaning instead of exact keywords."
+      },
+      {
+        id: 3,
+        domain: DOMAINS[0],
+        type: "single",
+        framework: "Sampling Parameters",
+        question: "A marketing team uses a Gemini model to brainstorm fresh tagline variations for a seasonal beverage launch, while the legal team uses the same model to extract renewal dates from vendor contracts. How should temperature settings differ between the two use cases?",
+        options: [
+          { key: "A", text: "Use a higher temperature for tagline brainstorming and a near-zero temperature for contract date extraction.", exp: "Correct. Higher temperature encourages diverse, creative phrasing, whereas near-zero temperature produces consistent, deterministic factual extraction." },
+          { key: "B", text: "Use temperature 0.0 for brainstorming and temperature 2.0 for legal contract extraction.", exp: "Incorrect. High temperature on legal extraction introduces unwanted randomness and hallucinations." },
+          { key: "C", text: "Temperature only affects image diffusion models and has no effect on text LLMs.", exp: "Incorrect. Temperature directly controls token probability distribution during LLM text generation." },
+          { key: "D", text: "Set both to the maximum possible temperature so the model accesses live web data.", exp: "Incorrect. Temperature does not grant internet access." }
+        ],
+        correct: ["A"],
+        overall: "Low temperature (0.0–0.2) = factual, repeatable extraction; higher temperature (0.7–1.0) = creative ideation and varied copywriting."
+      },
+      {
+        id: 4,
+        domain: DOMAINS[0],
+        type: "single",
+        framework: "Gen AI Limitations",
+        question: "A consulting firm asks a standalone LLM (with no web search or external tools connected) to summarize a tax statute passed yesterday. The model confidently outputs a three-paragraph summary citing nonexistent section numbers. Which two fundamental LLM limitations explain this behavior?",
+        options: [
+          { key: "A", text: "Training data freshness cutoff and hallucination", exp: "Correct. Base LLMs cannot know events after their pre-training cutoff and may probabilistically fabricate plausible-sounding citations (hallucination) when ungrounded." },
+          { key: "B", text: "GPU overheating and network packet loss", exp: "Incorrect. Hardware or network faults do not cause fabricated statutory citations." },
+          { key: "C", text: "Context window overflow and low top-k", exp: "Incorrect. The prompt is short; the issue is missing up-to-date knowledge and ungrounded generation." },
+          { key: "D", text: "Supervised label imbalance and SQL injection", exp: "Incorrect. Neither concept explains post-cutoff fabrication in a standalone LLM." }
+        ],
+        correct: ["A"],
+        overall: "Standalone LLMs are bounded by their training cutoff and predict likely tokens rather than verifying truth—which is why grounding and RAG are essential for current facts."
+      },
+
+      // DOMAIN 2: Google Cloud's Gen AI Offerings (5 questions)
+      {
+        id: 5,
+        domain: DOMAINS[1],
+        type: "single",
+        framework: "Vertex AI vs Google AI Studio",
+        question: "A startup developer prototyped a Gemini prompt in Google AI Studio over the weekend. Now an enterprise healthcare customer wants to deploy the workflow in production with IAM role controls, VPC Service Controls, Customer-Managed Encryption Keys (CMEK), and regional data residency. Where should the team migrate?",
+        options: [
+          { key: "A", text: "Vertex AI on Google Cloud", exp: "Correct. Google AI Studio is built for rapid individual prototyping, whereas Vertex AI provides full enterprise security, IAM, VPC-SC, CMEK, SLAs, and MLOps." },
+          { key: "B", text: "Consumer Gemini mobile app", exp: "Incorrect. Consumer apps lack enterprise API governance, VPC-SC, and CMEK." },
+          { key: "C", text: "Google Docs offline mode", exp: "Incorrect. Google Docs is a document editor, not an enterprise AI application platform." },
+          { key: "D", text: "Cloud Storage static website hosting", exp: "Incorrect. Cloud Storage hosts objects and static assets rather than managed LLM inference endpoints." }
+        ],
+        correct: ["A"],
+        overall: "Exam rule of thumb: Google AI Studio = fast developer prototyping; Vertex AI = production enterprise AI with IAM, VPC-SC, CMEK, and governance."
+      },
+      {
+        id: 6,
+        domain: DOMAINS[1],
+        type: "single",
+        framework: "Gemini Model Selection",
+        question: "An online grocery chain needs to classify 2 million short customer support chat messages per day into 12 routing queues with sub-second latency and the lowest possible per-token cost. Which Gemini tier is the BEST fit?",
+        options: [
+          { key: "A", text: "Gemini Flash", exp: "Correct. Gemini Flash is purpose-built for high-volume, low-latency, cost-efficient tasks such as classification, routing, and extraction at scale." },
+          { key: "B", text: "Veo", exp: "Incorrect. Veo is Google Cloud's generative video model." },
+          { key: "C", text: "Imagen", exp: "Incorrect. Imagen is Google Cloud's text-to-image generation model." },
+          { key: "D", text: "Chirp", exp: "Incorrect. Chirp is Google Cloud's automatic speech recognition (speech-to-text) model." }
+        ],
+        correct: ["A"],
+        overall: "Know Google's model lineup: Gemini Pro (complex reasoning), Gemini Flash (speed & cost at scale), Gemini Nano (on-device), Imagen (image), Veo (video), Chirp (speech), Gemma (open weights)."
+      },
+      {
+        id: 7,
+        domain: DOMAINS[1],
+        type: "single",
+        framework: "Google Agentspace",
+        question: "A global engineering firm has knowledge siloed across SharePoint, Jira, Confluence, Google Drive, and Salesforce. Employees waste hours hunting for project history and want a single enterprise-wide AI search and agent hub that respects existing source permissions. Which Google Cloud offering directly addresses this?",
+        options: [
+          { key: "A", text: "Google Agentspace", exp: "Correct. Google Agentspace unifies enterprise search, multimodal Q&A, and custom AI agents across third-party SaaS repositories while honoring source-level ACLs." },
+          { key: "B", text: "Cloud Run", exp: "Incorrect. Cloud Run is a serverless container runtime, not a turnkey cross-SaaS enterprise AI search and agent hub." },
+          { key: "C", text: "Imagen 3", exp: "Incorrect. Imagen generates images and does not index enterprise SaaS connectors." },
+          { key: "D", text: "BigQuery Omni", exp: "Incorrect. BigQuery Omni runs multi-cloud SQL analytics, not enterprise SaaS AI search and agent orchestration." }
+        ],
+        correct: ["A"],
+        overall: "Google Agentspace is Google Cloud's flagship offering for unified enterprise search, cross-SaaS knowledge synthesis, and enterprise AI agents."
+      },
+      {
+        id: 8,
+        domain: DOMAINS[1],
+        type: "single",
+        framework: "NotebookLM Plus",
+        question: "A pharmaceutical regulatory team wants to upload 40 clinical trial PDFs and FDA guidance memos so analysts can ask strictly source-grounded questions with inline citations and even listen to an AI-generated audio briefing during commutes—without writing any code. Which Google offering fits best?",
+        options: [
+          { key: "A", text: "NotebookLM Plus", exp: "Correct. NotebookLM Plus gives enterprise teams a no-code, source-grounded research workspace with inline citations and Audio Overviews strictly over uploaded sources." },
+          { key: "B", text: "Vertex AI Model Garden open-weights training cluster", exp: "Incorrect. Managing custom GPU/TPU clusters requires heavy ML engineering and is overkill for no-code document synthesis." },
+          { key: "C", text: "Cloud Spanner", exp: "Incorrect. Cloud Spanner is a globally distributed relational database." },
+          { key: "D", text: "Compute Engine Spot VMs", exp: "Incorrect. Raw VMs do not provide a no-code grounded research and audio-briefing workspace." }
+        ],
+        correct: ["A"],
+        overall: "Choose NotebookLM / NotebookLM Plus when users need no-code, strictly source-grounded Q&A, study guides, and audio overviews over a curated set of uploaded documents."
+      },
+      {
+        id: 9,
+        domain: DOMAINS[1],
+        type: "multi",
+        framework: "Model Garden & BigQuery ML",
+        question: "A retail analytics team stores 50 TB of customer product reviews inside BigQuery and wants to run sentiment summarization with Gemini directly via SQL, while also reserving the option to evaluate third-party open models like Llama or Mistral in a unified enterprise catalog. Which TWO Google Cloud capabilities support these requirements? (Select TWO)",
+        options: [
+          { key: "A", text: "BigQuery ML (calling remote Gemini models directly from SQL without moving data)", exp: "Correct. BigQuery ML lets analysts invoke Vertex AI foundation models directly on warehouse tables via SQL, avoiding costly petabyte data movement." },
+          { key: "B", text: "Vertex AI Model Garden (unified catalog of Google, open-weight, and partner models)", exp: "Correct. Model Garden provides governed access to Gemini alongside open and partner models such as Gemma, Llama, Mistral, and Claude." },
+          { key: "C", text: "Google Meet live captions", exp: "Incorrect. Meet captions transcribe video calls and do not run SQL warehouse analytics or host open models." },
+          { key: "D", text: "Cloud DNS", exp: "Incorrect. Cloud DNS manages domain name resolution." },
+          { key: "E", text: "Firebase Hosting", exp: "Incorrect. Firebase Hosting serves static web applications." }
+        ],
+        correct: ["A", "B"],
+        overall: "BigQuery ML brings Gen AI directly to warehouse data via SQL, and Vertex AI Model Garden delivers Google's open-ecosystem model choice."
+      },
+
+      // DOMAIN 3: Techniques to Improve Gen AI Model Output (3 questions)
+      {
+        id: 10,
+        domain: DOMAINS[2],
+        type: "single",
+        framework: "Prompt Engineering Progression",
+        question: "A product team's customer-service summarizer occasionally omits order numbers and writes overly verbose paragraphs. They have not yet optimized their prompts. What should the team try FIRST to achieve the fastest, lowest-cost improvement?",
+        options: [
+          { key: "A", text: "Iterate on prompt engineering using clear system instructions, few-shot examples, and an explicit output schema.", exp: "Correct. Prompt engineering (system instructions + few-shot examples + format rules) is always the fastest, lowest-cost first step before considering RAG or fine-tuning." },
+          { key: "B", text: "Pre-train a new 70-billion-parameter foundation model on Cloud TPUs from scratch.", exp: "Incorrect. Pre-training from scratch costs millions of dollars and months of effort for a simple formatting issue." },
+          { key: "C", text: "Immediately collect 50,000 human-ranked preference pairs for full RLHF training.", exp: "Incorrect. RLHF is expensive and premature before testing prompt engineering." },
+          { key: "D", text: "Replace the LLM with a diffusion model.", exp: "Incorrect. Diffusion models generate images/video, not structured text summaries." }
+        ],
+        correct: ["A"],
+        overall: "Google Cloud best practice follows a cost/effort ladder: Prompt Engineering first &rarr; Grounding / RAG for dynamic knowledge &rarr; PEFT/LoRA fine-tuning for specialized style or narrow task accuracy."
+      },
+      {
+        id: 11,
+        domain: DOMAINS[2],
+        type: "single",
+        framework: "RAG vs Fine-Tuning",
+        question: "A wealth-management firm needs its advisor assistant to answer client questions using real-time daily fund prospectuses with clickable source citations, AND to avoid stale figures when funds rebalance overnight. Which technique is MOST appropriate?",
+        options: [
+          { key: "A", text: "Retrieval-Augmented Generation (RAG) with Grounding over an up-to-date enterprise vector store", exp: "Correct. RAG retrieves current prospectuses at query time, supplies verifiable citations, and reflects overnight updates immediately without retraining weights." },
+          { key: "B", text: "Full supervised fine-tuning every midnight on the entire fund archive", exp: "Incorrect. Daily full fine-tuning is expensive, slow, risks catastrophic forgetting, and still does not provide native source citations." },
+          { key: "C", text: "Zero-shot prompting with temperature raised to 1.0", exp: "Incorrect. Zero-shot prompting without retrieval cannot access private real-time prospectuses." },
+          { key: "D", text: "Model quantization to 4-bit integers", exp: "Incorrect. Quantization reduces memory footprint and latency but does not add fresh external facts." }
+        ],
+        correct: ["A"],
+        overall: "Choose RAG + Grounding whenever accuracy depends on fresh, private, or rapidly changing facts and verifiable citations."
+      },
+      {
+        id: 12,
+        domain: DOMAINS[2],
+        type: "multi",
+        framework: "Cost & Latency Optimization",
+        question: "A legal-tech SaaS app sends the same 180-page master services agreement as context in 5,000 user queries per week, driving up token bills and latency. Additionally, the team wants to move a high-volume clause-tagging workflow from Gemini Pro to a smaller, faster model without losing domain accuracy. Which TWO techniques best achieve these goals? (Select TWO)",
+        options: [
+          { key: "A", text: "Context caching on Vertex AI so the repeated 180-page agreement is processed once and reused across queries at lower cost", exp: "Correct. Context caching avoids re-paying full input-token processing costs for large static documents sent repeatedly." },
+          { key: "B", text: "Model distillation (using a larger teacher model's outputs to train a smaller, faster student model for clause tagging)", exp: "Correct. Distillation transfers specialized task quality from a large model to a compact, low-latency, lower-cost model." },
+          { key: "C", text: "Increasing top-k to the full vocabulary size on every request", exp: "Incorrect. Increasing top-k does not cache static context or shrink model inference cost." },
+          { key: "D", text: "Turning off all system instructions to save 20 tokens", exp: "Incorrect. Removing system instructions degrades accuracy while barely affecting a 180-page prompt cost." },
+          { key: "E", text: "Converting the 180-page PDF into a 4K video file before uploading", exp: "Incorrect. Converting text to video dramatically increases token count and latency." }
+        ],
+        correct: ["A", "B"],
+        overall: "Context caching slashes repeated-document token costs, while model distillation compresses specialized accuracy into smaller, cheaper models."
+      },
+
+      // DOMAIN 4: Business Strategies for a Successful Gen AI Solution (3 questions)
+      {
+        id: 13,
+        domain: DOMAINS[3],
+        type: "single",
+        framework: "Responsible AI — SynthID",
+        question: "A global news publisher uses Google Cloud's Imagen and Veo models to produce illustrative graphics and explainer clips. To uphold editorial transparency and help downstream platforms verify AI-generated media even after cropping or compression, which Google technology should the publisher enable?",
+        options: [
+          { key: "A", text: "SynthID", exp: "Correct. SynthID embeds imperceptible digital watermarks directly into AI-generated images, video, audio, and text that remain detectable even after common edits like cropping or compression." },
+          { key: "B", text: "Cloud Armor DDoS protection", exp: "Incorrect. Cloud Armor protects web endpoints from network/L7 attacks rather than watermarking AI-generated media." },
+          { key: "C", text: "Cloud NAT", exp: "Incorrect. Cloud NAT handles outbound network address translation." },
+          { key: "D", text: "Identity-Aware Proxy (IAP)", exp: "Incorrect. IAP controls user access to web apps rather than provenance watermarking." }
+        ],
+        correct: ["A"],
+        overall: "Remember the two signature Google Cloud Responsible AI & safety tools: SynthID (imperceptible AI provenance watermarking) and Model Armor (inline prompt-injection & sensitive-data defense)."
+      },
+      {
+        id: 14,
+        domain: DOMAINS[3],
+        type: "single",
+        framework: "AI Security — Model Armor & Enterprise Privacy",
+        question: "A European bank's CISO is reviewing a proposed customer-facing Vertex AI chatbot. The CISO requires inline protection against prompt injection and accidental PII leakage in prompts/responses, plus contractual assurance that customer chat data will never train Google's foundation models. Which Google Cloud posture satisfies BOTH requirements?",
+        options: [
+          { key: "A", text: "Enable Vertex AI Model Armor for inline prompt/response screening, paired with Vertex AI's enterprise data governance guarantee (customer data is never used to train Google's foundation models) and Zero Data Retention.", exp: "Correct. Model Armor screens prompts and responses for prompt injection, jailbreaks, and sensitive data, while Vertex AI enterprise terms guarantee customer data is not used to train Google's base models." },
+          { key: "B", text: "Run the chatbot on a personal free-tier consumer account and ask users not to enter PII.", exp: "Incorrect. Consumer accounts lack enterprise privacy guarantees, Model Armor, and compliance controls." },
+          { key: "C", text: "Disable all logging and safety filters so prompts are never inspected.", exp: "Incorrect. Disabling safety screening removes prompt-injection and PII protections." },
+          { key: "D", text: "Fine-tune Gemini on all customer bank statements so the model memorizes which data to hide.", exp: "Incorrect. Training on raw customer financial records increases leakage risk and violates data-minimization principles." }
+        ],
+        correct: ["A"],
+        overall: "Vertex AI guarantees customer data is not used to train Google's foundation models, and Model Armor adds inline defense against prompt injection, jailbreaks, and PII leakage."
+      },
+      {
+        id: 15,
+        domain: DOMAINS[3],
+        type: "multi",
+        framework: "Pilot-to-Production & Change Management",
+        question: "An insurance enterprise completed a promising Gen AI claims-summarization pilot, but adoption stalled after launch because adjusters distrusted the summaries and compliance teams were only consulted after go-live. Which TWO organizational practices best prevent this failure when scaling Gen AI?",
+        options: [
+          { key: "A", text: "Establish a cross-functional AI Center of Excellence (CoE) involving business, IT, legal, risk, and security from pilot inception.", exp: "Correct. Early cross-functional governance prevents late compliance blockers and aligns business value with risk controls." },
+          { key: "B", text: "Invest in role-specific AI literacy training, human-in-the-loop review workflows, and measurable adoption KPIs.", exp: "Correct. Change management, hands-on training, and clear KPIs build user trust and drive sustained production ROI." },
+          { key: "C", text: "Mandate that adjusters accept 100% of AI summaries without reading them to boost speed metrics.", exp: "Incorrect. Removing human oversight in regulated claims processing increases error liability and erodes trust." },
+          { key: "D", text: "Keep the Gen AI roadmap confidential within the engineering team until company-wide launch day.", exp: "Incorrect. Siloed launches without stakeholder input are the exact cause of adoption failure." },
+          { key: "E", text: "Measure pilot success solely by total tokens consumed per month.", exp: "Incorrect. Token volume measures spend, not business value or ROI." }
+        ],
+        correct: ["A", "B"],
+        overall: "Successful Gen AI transformation is as much organizational as technical: pair an early cross-functional CoE with AI literacy, human-in-the-loop workflows, and business-outcome KPIs."
+      }
+    ];
+
+    const CFG = window.QUIZ_CONFIG || {};
+    let idx = 0;
+    let selected = new Set();
+    let submitted = false;
+    let answers = [];
+    let startTime = 0;
+    let timerHandle = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function applyConfigLinks() {
+      if (CFG.githubRepoUrl) {
+        $("nav-repo").href = CFG.githubRepoUrl;
+        $("btn-study-guide").href = CFG.githubRepoUrl;
+      }
+      if (CFG.companionQuizUrl) {
+        $("nav-companion").href = CFG.companionQuizUrl;
+      }
+    }
+
+    function startQuiz() {
+      idx = 0;
+      answers = [];
+      startTime = Date.now();
+      $("screen-start").classList.add("hidden");
+      $("screen-results").classList.add("hidden");
+      $("screen-quiz").classList.remove("hidden");
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        $("q-timer").textContent = formatTime(elapsed);
+      }, 1000);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[idx];
+      selected = new Set();
+      submitted = false;
+      $("q-counter").textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+      $("q-domain").textContent = q.domain;
+      $("q-type").classList.toggle("hidden", q.type !== "multi");
+      $("progress-fill").style.width = `${(idx / QUESTIONS.length) * 100}%`;
+      $("q-text").textContent = q.question;
+      $("feedback-box").classList.add("hidden");
+      $("feedback-box").innerHTML = "";
+      $("btn-submit").disabled = true;
+      $("btn-submit").classList.remove("hidden");
+      $("btn-next").classList.add("hidden");
+
+      const list = $("options-list");
+      list.innerHTML = "";
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.key = opt.key;
+        btn.innerHTML = `<span class="opt-key">${opt.key}</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => toggleOption(opt.key, q.type));
+        list.appendChild(btn);
+      });
+    }
+
+    function toggleOption(key, type) {
+      if (submitted) return;
+      if (type === "single") {
+        selected.clear();
+        selected.add(key);
+      } else {
+        if (selected.has(key)) selected.delete(key);
+        else if (selected.size < 2) selected.add(key);
+      }
+      document.querySelectorAll(".option-btn").forEach((b) => {
+        b.classList.toggle("selected", selected.has(b.dataset.key));
+      });
+      const required = type === "multi" ? 2 : 1;
+      $("btn-submit").disabled = selected.size !== required;
+    }
+
+    function checkAnswer() {
+      if (submitted) return;
+      submitted = true;
+      const q = QUESTIONS[idx];
+      const userArr = Array.from(selected).sort();
+      const corrArr = [...q.correct].sort();
+      const isRight = userArr.length === corrArr.length && userArr.every((v, i) => v === corrArr[i]);
+      answers.push({ id: q.id, domain: q.domain, selected: userArr, correct: corrArr, isRight });
+
+      document.querySelectorAll(".option-btn").forEach((b) => {
+        b.disabled = true;
+        const k = b.dataset.key;
+        if (corrArr.includes(k)) b.classList.add("correct");
+        else if (selected.has(k)) b.classList.add("wrong");
+      });
+
+      const fb = $("feedback-box");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="feedback-header ${isRight ? "ok" : "bad"}">
+          <span>${isRight ? "✓ Correct!" : `✗ Incorrect — Correct Answer: ${corrArr.join(", ")}`}</span>
+          <span class="fw-badge">${q.framework}</span>
+        </div>
+        <p class="overall-exp">${q.overall}</p>
+        <ul class="opt-exp-list">
+          ${q.options.map((o) => `<li class="${corrArr.includes(o.key) ? "is-correct" : ""}"><strong>${o.key}:</strong> ${o.exp}</li>`).join("")}
+        </ul>
+      `;
+
+      $("btn-submit").classList.add("hidden");
+      $("btn-next").classList.remove("hidden");
+      $("btn-next").textContent = idx === QUESTIONS.length - 1 ? "View Diagnostic Results →" : "Next Question →";
+      $("progress-fill").style.width = `${((idx + 1) / QUESTIONS.length) * 100}%`;
+    }
+
+    function nextQuestion() {
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      if (timerHandle) clearInterval(timerHandle);
+      const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+      $("screen-quiz").classList.add("hidden");
+      $("screen-results").classList.remove("hidden");
+
+      const totalCorrect = answers.filter((a) => a.isRight).length;
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+
+      $("score-ring").style.setProperty("--pct", `${pct}%`);
+      $("score-pct").textContent = `${pct}%`;
+      $("score-raw").textContent = `${totalCorrect} / ${QUESTIONS.length}`;
+      $("time-summary").textContent = `Completed in ${formatTime(elapsedSec)} • Target 80%+ across all 4 domains for exam-day confidence`;
+
+      const badge = $("verdict-badge");
+      if (pct >= 80) {
+        badge.className = "verdict-badge verdict-pass";
+        badge.textContent = "STRONG READINESS";
+        $("verdict-title").textContent = "You're tracking well for the Generative AI Leader exam!";
+        $("verdict-desc").textContent = "Lock in your pacing with full 55-question, 90-minute timed practice exams before sitting the official test.";
+      } else if (pct >= 67) {
+        badge.className = "verdict-badge verdict-close";
+        badge.textContent = "BORDERLINE — ALMOST READY";
+        $("verdict-title").textContent = "Solid baseline—tighten up the domains below 75%.";
+        $("verdict-desc").textContent = "Review Google Cloud's product decision matrix (Vertex AI, Agentspace, NotebookLM, Model Armor, SynthID) and drill full-length scenarios.";
+      } else {
+        badge.className = "verdict-badge verdict-low";
+        badge.textContent = "NEEDS TARGETED PREP";
+        $("verdict-title").textContent = "Great starting diagnostic—focus on Domains 1 & 2 (65% of the exam).";
+        $("verdict-desc").textContent = "Use the free GitHub study guide cheat sheet and review every option rationale below.";
+      }
+
+      const domEl = $("domain-breakdown");
+      domEl.innerHTML = "";
+      DOMAINS.forEach((d) => {
+        const dAns = answers.filter((a) => a.domain === d);
+        const dOk = dAns.filter((a) => a.isRight).length;
+        const dPct = dAns.length ? Math.round((dOk / dAns.length) * 100) : 0;
+        const color = dPct >= 75 ? "var(--green)" : dPct >= 50 ? "var(--amber)" : "var(--red)";
+        const row = document.createElement("div");
+        row.className = "dom-row";
+        row.innerHTML = `
+          <div class="dom-top">
+            <span>${d}</span>
+            <span style="color:${color}">${dOk}/${dAns.length} (${dPct}%)</span>
+          </div>
+          <div class="dom-bar"><div class="dom-fill" style="width:${dPct}%;background:${color};"></div></div>
+        `;
+        domEl.appendChild(row);
+      });
+
+      const cta = $("udemy-cta");
+      const hasUrl = CFG.udemyUrl && CFG.udemyUrl !== "TBD" && CFG.udemyUrl.startsWith("http");
+      if (hasUrl) {
+        const couponHtml = CFG.couponCode
+          ? `<div class="coupon-pill">Coupon: <strong>${CFG.couponCode}</strong>${CFG.couponExpiry ? ` • Valid through ${CFG.couponExpiry}` : ""} (${CFG.promoPrice || "$12.99"})</div>`
+          : "";
+        cta.innerHTML = `
+          <h3>Ready for All ${CFG.totalPaidQuestions || 330} GCP Generative AI Leader Questions?</h3>
+          <p>Get <strong>${CFG.totalPaidTests || 6} full-length, timed 90-minute practice exams</strong> with detailed explanations for every single option across Vertex AI, Gemini, Agentspace, RAG/LoRA, and Responsible AI.</p>
+          ${couponHtml}
+          <div class="btn-row">
+            <a class="btn" href="${CFG.udemyUrl}" target="_blank" rel="noopener">Unlock All ${CFG.totalPaidQuestions || 330} Questions on Udemy &rarr;</a>
+          </div>
+        `;
+      } else {
+        cta.innerHTML = `
+          <h3>Full ${CFG.totalPaidQuestions || 330}-Question GCP Generative AI Leader Practice Exams</h3>
+          <p>6 full-length, timed 90-minute practice tests (zero overlap with this diagnostic) are launching soon on Udemy. Star the GitHub study guide to grab the launch discount coupon as soon as it goes live.</p>
+          <div class="btn-row">
+            <a class="btn" href="${CFG.githubRepoUrl || '#'}" target="_blank" rel="noopener">Star Study Guide on GitHub for Launch Coupon &rarr;</a>
+          </div>
+        `;
+      }
+
+      $("companion-box").innerHTML = `
+        <div>
+          <div style="font-size:0.78rem;color:#8ab4f8;font-weight:700;text-transform:uppercase;">Companion Free Quiz</div>
+          <div style="font-weight:700;margin-top:2px;">${CFG.companionRepoTitle || "CompTIA SecAI+ (CY0-001) Study Guide & Quiz"}</div>
+        </div>
+        <a class="btn btn-secondary" href="${CFG.companionQuizUrl || '#'}" target="_blank" rel="noopener">Try CompTIA SecAI+ Quiz &rarr;</a>
+      `;
+
+      const rev = $("review-container");
+      rev.classList.add("hidden");
+      rev.innerHTML = `<h3 style="margin-bottom:8px;">Detailed Answer Review</h3>` + QUESTIONS.map((q, i) => {
+        const a = answers[i];
+        return `
+          <div class="review-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:0.84rem;margin-bottom:6px;">
+              <span style="color:#8ab4f8;font-weight:700;">Q${q.id} • ${q.domain}</span>
+              <span style="color:${a.isRight ? "#6ee7b7" : "#fca5a5"};font-weight:700;">${a.isRight ? "✓ Correct" : `✗ Yours: ${a.selected.join(", ")} | Correct: ${a.correct.join(", ")}`}</span>
+            </div>
+            <p style="font-weight:600;margin-bottom:8px;font-size:0.95rem;">${q.question}</p>
+            <p style="font-size:0.88rem;color:#cbd5e1;">${q.overall}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    $("btn-start").addEventListener("click", startQuiz);
+    $("btn-submit").addEventListener("click", checkAnswer);
+    $("btn-next").addEventListener("click", nextQuestion);
+    $("btn-retake").addEventListener("click", startQuiz);
+    $("btn-review").addEventListener("click", () => {
+      const rev = $("review-container");
+      rev.classList.toggle("hidden");
+      $("btn-review").textContent = rev.classList.contains("hidden") ? "Review All 15 Answers" : "Hide Answer Review";
+    });
+    $("btn-copy").addEventListener("click", async () => {
+      const totalCorrect = answers.filter((a) => a.isRight).length;
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      const summary = `I scored ${totalCorrect}/15 (${pct}%) on the free Google Cloud Generative AI Leader Diagnostic Quiz! Try it: https://maansinghsidhu.github.io/gcp-genai-leader-study-guide/`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        $("btn-copy").textContent = "Copied!";
+        setTimeout(() => ($("btn-copy").textContent = "Copy Score Summary"), 2000);
+      } catch {
+        prompt("Copy your score summary:", summary);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ($("screen-quiz").classList.contains("hidden")) return;
+      const q = QUESTIONS[idx];
+      const map = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+      if (!submitted && map[e.key] && q.options.some((o) => o.key === map[e.key])) {
+        toggleOption(map[e.key], q.type);
+      } else if (e.key === "Enter") {
+        if (!submitted && !$("btn-submit").disabled) checkAnswer();
+        else if (submitted) nextQuestion();
+      }
+    });
+
+    applyConfigLinks();
+  </script>
+</body>
+</html>
