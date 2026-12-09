@@ -9,7 +9,7 @@ window.QUIZ_CONFIG = {
   "couponCode": "GCP2026DEC",
   "couponExpiry": "2027-01-09",
   "promoPrice": "$12.99",
-  "listPrice": "$49.99",
+  "listPrice": "$29.99",
   "githubRepoUrl": "https://github.com/maansinghsidhu/gcp-genai-leader-study-guide",
   "companionRepoTitle": "CompTIA SecAI+ (CY0-001) Study Guide & Free 15-Question Quiz",
   "companionQuizUrl": "https://maansinghsidhu.github.io/comptia-secai-plus-cy0-001-study-guide/",
