@@ -121,11 +121,11 @@ Always escalate from **lowest cost & fastest iteration** to **heaviest customiza
 ## Full 330-Question Practice Exams
 
 <!-- UDEMY_CTA_START -->
-Ready to go beyond the 15-question diagnostic? Prepare with **6 full-length, timed 90-minute GCP Generative AI Leader Practice Exams (2026) (330 unique scenario-based questions)** — 6 full-length 55-question timed tests with detailed explanations for every single option:
+Ready to go beyond the 15-question diagnostic? Prepare with **6 full-length, timed 90-minute GCP Generative AI Leader Practice Exams (2026) (330 unique scenario-based questions)** with detailed explanations for every single option:
 
-- **Course:** GCP Generative AI Leader Practice Exams (2026) — 6 Full Tests (55 Questions Each / 330 Total)
-- **Status:** Launching soon! **Star this repository** to get notified when the launch coupon goes live.
-- **Free Diagnostic Quiz:** [Take the 15-Question Diagnostic Quiz Now](https://maansinghsidhu.github.io/gcp-genai-leader-study-guide/)
+- **Enroll on Udemy:** [GCP Generative AI Leader Practice Exams (2026)](https://www.udemy.com/course/gcp-generative-ai-leader-practice-exams-2026/?couponCode=GCP2026DEC)
+- **Active Coupon:** `GCP2026DEC` ($12.99, valid through **2027-01-09**)
+- **Free Diagnostic Quiz:** [Take the 15-Question Diagnostic Quiz First](https://maansinghsidhu.github.io/gcp-genai-leader-study-guide/)
 <!-- UDEMY_CTA_END -->
 
 ---
